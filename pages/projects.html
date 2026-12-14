@@ -3,46 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#050505">
     <title>Nadav Moscovici - PROJECTS.exe</title>
-    <script src="../static/js/checkForMobile.js"></script>
-    <script src="../static/js/lazysizes.min.js" async></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Unified Elegant Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@300;400&family=JetBrains+Mono:wght@100;300;400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../static/css/global.css">
     <link rel="stylesheet" href="../static/css/projects.css">
+    <!-- Start talking to the image CDN and fetching the project list while the page parses -->
+    <link rel="preconnect" href="https://res.cloudinary.com">
+    <link rel="preload" href="../static/json/projects.json" as="fetch" crossorigin>
 </head>
-<body class="lux-glitch-in">
+<body>
+    <!-- Loading screen: stays up until the page is ready, then the glitch-in plays (see vue-common.js) -->
+    <div id="lux-loader" aria-hidden="true">
+        <div class="lux-loader-boot">C:\SYS_ADMIN\Nadav_Moscovici&gt; <span class="lux-loader-cursor">_</span></div>
+        <pre class="lux-loader-art"></pre>
+        <p class="lux-loader-status"></p>
+    </div>
     <div class="scanlines"></div>
 
-    <div id="go-back-btn">
-        <button class="lux-btn" id="return-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-caret-left" viewBox="0 0 16 16" style="margin-bottom: 2px;">
-                <path d="M10 12.796V3.204L4.519 8 10 12.796zm-.659.753-5.48-4.796a1 1 0 0 1 0-1.506l5.48-4.796A1 1 0 0 1 11 3.204v9.592a1 1 0 0 1-1.659.753z"/>
-            </svg>
-            RETURN
-        </button>
+    <!--
+        Vue template (in-DOM). Projects come from static/json/projects.json.
+        Every project is linkable through its "id": projects.html#sputofy, projects.html#movhex, ...
+        Right-click (double tap on phones) the project title or its name in the list -> GET_LINK.
+    -->
+    <div id="app" v-cloak>
+        <return-button></return-button>
+
+        <!-- UI Layers -->
+        <div id="background-image" :style="{ backgroundImage: shown.image ? 'url(' + shown.image + ')' : 'none', opacity: bgOpacity }"></div>
+
+        <div id="projects-layout">
+            <main id="project-description" :class="{ 'has-project': !!selected }">
+                <h1 id="project-description-title" class="lux-glow" :aria-label="shown.title"
+                    :data-link-target="selected" :data-link-label="selected ? shown.title.toUpperCase() : null">
+                    <span v-for="(word, w) in titleWords" :key="titleKey + '-' + w" class="flip-word">
+                        <span v-for="(ch, c) in word.chars" :key="c" class="flip-char"
+                              :class="{ 'is-in': titleIn }" :style="{ transitionDelay: (ch.index * 40) + 'ms' }"
+                              aria-hidden="true">{{ ch.char }}</span>
+                    </span>
+                </h1>
+
+                <div id="project-description-text" class="glass-panel" :style="{ opacity: textOpacity }" v-html="shown.description"></div>
+
+                <div id="project-actions" :style="{ opacity: textOpacity }">
+                    <div id="project-description-link" v-if="shown.link">
+                        <a target="_blank" rel="noopener" class="external-link" :href="shown.link.address">{{ shown.link.preview }}</a>
+                    </div>
+                </div>
+            </main>
+
+            <nav id="project-list" ref="list" aria-label="Projects">
+                <template v-for="item in listItems" :key="item.key">
+                    <div v-if="item.divider" class="divider">{{ item.divider }}</div>
+                    <button v-else type="button" class="project-button" :id="'btn-' + item.project.slug"
+                            :class="{ 'project-button-active': selected === item.project.slug }"
+                            :aria-pressed="selected === item.project.slug"
+                            :data-link-target="item.project.slug" :data-link-label="item.project.name.toUpperCase()"
+                            @click="toggle(item.project.slug)">{{ item.project.name.toUpperCase() }}</button>
+                </template>
+            </nav>
+
+            <site-footer id="project-footer"></site-footer>
+        </div>
+
     </div>
 
-    <!-- UI Layers -->
-    <div id="background-image" class="lazyload"></div>
-    
-    <div id="project-list">
-        <!--PROJECTS ARE ADDED HERE BY JS-->
-    </div>
-    
-    <div id="project-description">
-        <div id="project-description-title" class="lux-glow"></div>
-        <div id="project-description-text" class="glass-panel"></div>
-        <div id="project-description-link"><a target="_blank" class="external-link"></a></div>
-    </div>
-
-    <!-- Global Fixed Footer with Dynamic Year -->
-    <footer id="project-footer">
-        <p class="data-dim">SYSTEM_HALTED. © <span class="dynamic-year"></span> Nadav Moscovici. ALL RIGHTS RESERVED.</p>
-    </footer>
-
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script type="module" src="../static/js/projects.js"></script>
 </body>
 </html>

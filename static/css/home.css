@@ -9,6 +9,23 @@
   --dedsec-blue: #1b33f6; /* DedSec Signature Neon Blue */
   --glass-bg: rgba(5, 5, 5, 0.85);
   --glass-border: rgba(255, 255, 255, 0.4);
+  /* Real visible height on phones (falls back to vh on old browsers) */
+  --vh-full: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --vh-full: 100dvh;
+  }
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Vue: hide the raw template until the app has mounted */
+[v-cloak] {
+  display: none !important;
 }
 
 /* --- 1. Global CRT Scanline Effect --- */
@@ -18,13 +35,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0) 50%,
-    rgba(0, 0, 0, 0.1) 50%,
-    rgba(0, 0, 0, 0.1)
-  );
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.1));
   background-size: 100% 4px;
   pointer-events: none;
   z-index: 9999;
@@ -36,6 +47,35 @@
   z-index: 9998;
   bottom: 3%;
   left: 3%;
+}
+#go-back-btn .lux-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  background: var(--bg-color);
+}
+#go-back-btn svg {
+  flex-shrink: 0;
+}
+#go-back-btn {
+  /* Phones: top-left and compact, so it never sits on top of the content you're reading */
+}
+@media (max-width: 768px) {
+  #go-back-btn {
+    bottom: auto;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: calc(10px + env(safe-area-inset-left, 0px));
+  }
+  #go-back-btn .lux-btn {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 220px) {
+  #go-back-btn span {
+    display: none;
+  }
 }
 
 .lux-btn {
@@ -50,8 +90,10 @@
   font-weight: bold;
   letter-spacing: 1px;
   transition: all 0.1s linear;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
-.lux-btn:hover {
+.lux-btn:hover, .lux-btn:focus-visible {
   background: var(--dedsec-blue);
   border-color: var(--dedsec-blue);
   color: #ffffff;
@@ -62,32 +104,25 @@
 /* --- 3. Global Cursors --- */
 #go-back-btn button,
 .return-action {
-  cursor:
-    url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>')
-      12 12,
-    pointer;
+  cursor: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>') 12 12, pointer;
 }
 #go-back-btn button:hover,
 .return-action:hover {
-  cursor:
-    url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>')
-      12 12,
-    pointer;
+  cursor: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="%23000000" stroke-width="5"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></g><g stroke="%23ffffff" stroke-width="2.5"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></g></svg>') 12 12, pointer;
 }
 
-/* button[onclick^=followLink], a.external-link {
+a.external-link {
   cursor: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>') 12 12, pointer;
 }
-button[onclick^=followLink]:hover, a.external-link:hover {
-  cursor: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>') 12 12, pointer;
-} */
+a.external-link:hover {
+  cursor: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="%23000000" stroke-width="5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></g><g stroke="%23ffffff" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></g></svg>') 12 12, pointer;
+}
 
 /* --- 4. Global Page Transitions --- */
 .lux-glitch-out {
   pointer-events: none;
   animation: fatalErrorOut 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-  filter: drop-shadow(4px 0 0 rgba(255, 0, 50, 0.6))
-    drop-shadow(-4px 0 0 rgba(0, 229, 255, 0.6));
+  filter: drop-shadow(4px 0 0 rgba(255, 0, 50, 0.6)) drop-shadow(-4px 0 0 rgba(0, 229, 255, 0.6));
 }
 
 .lux-glitch-in {
@@ -173,8 +208,7 @@ button[onclick^=followLink]:hover, a.external-link:hover {
   80% {
     clip-path: inset(0 0 0 0);
     transform: translate(0);
-    filter: drop-shadow(4px 0 0 rgba(255, 0, 50, 0.6))
-      drop-shadow(-4px 0 0 rgba(0, 229, 255, 0.6));
+    filter: drop-shadow(4px 0 0 rgba(255, 0, 50, 0.6)) drop-shadow(-4px 0 0 rgba(0, 229, 255, 0.6));
   }
   100% {
     clip-path: inset(0 0 0 0);
@@ -182,25 +216,423 @@ button[onclick^=followLink]:hover, a.external-link:hover {
     filter: none;
   }
 }
+/* --- 5. Shared Footer --- */
+.site-footer .data-dim {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* --- 6. Sections & Links --- */
+.section-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-width: 0;
+}
+.section-head .display-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Leave room for the fixed RETURN button when jumping to a section */
+.lux-section {
+  scroll-margin-top: 24px;
+}
+@media (max-width: 768px) {
+  .lux-section {
+    scroll-margin-top: 56px;
+  }
+}
+
+/* Flash on the section someone landed on through a shared link */
+.section-targeted {
+  animation: sectionTarget 1.6s ease-out;
+}
+
+@keyframes sectionTarget {
+  0% {
+    filter: drop-shadow(0 0 0 rgba(27, 51, 246, 0));
+  }
+  15% {
+    filter: drop-shadow(3px 0 0 rgba(255, 0, 50, 0.6)) drop-shadow(-3px 0 0 rgba(0, 229, 255, 0.6));
+  }
+  30% {
+    filter: drop-shadow(0 0 12px rgba(27, 51, 246, 0.9));
+  }
+  100% {
+    filter: drop-shadow(0 0 0 rgba(27, 51, 246, 0));
+  }
+}
+/* --- 7. Toast --- */
+.lux-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 150%);
+  opacity: 0;
+  z-index: 10002;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(560px, 92vw);
+  padding: 10px 16px;
+  background: rgba(5, 5, 5, 0.95);
+  border: 1px solid var(--dedsec-blue);
+  box-shadow: 0 0 20px rgba(27, 51, 246, 0.4);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  color: #ffffff;
+  text-align: left;
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s linear;
+}
+.lux-toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+.lux-toast .lux-toast-text {
+  display: block;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.lux-toast .lux-toast-detail {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+/* --- Alert modal (used by CrawlingTools.alertModal on every page) --- */
+.alert-modal-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(3, 3, 3, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10000;
+  animation: fadeInAlert 0.3s ease forwards;
+}
+
+.alert-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90vw;
+  max-width: 450px;
+  padding: 30px;
+  text-align: center;
+  background: rgba(10, 10, 10, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  z-index: 10001;
+  transition: top 0.5s ease-in-out, opacity 0.3s ease;
+  animation: popInAlert 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.alert-modal .alert-modal-content p {
+  font-size: 1rem;
+  font-weight: 300;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+.alert-modal .alert-modal-content button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  padding: 10px 30px;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+.alert-modal .alert-modal-content button:hover {
+  background: #ffffff;
+  color: #030303;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+  font-weight: bold;
+}
+
+@keyframes fadeInAlert {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes popInAlert {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+/* --- 9. Alert modal on tiny screens --- */
+@media (max-width: 480px) {
+  .alert-modal {
+    width: calc(100vw - 24px);
+    padding: 20px 16px;
+    overflow-wrap: anywhere;
+    max-height: calc(var(--vh-full) - 24px);
+    overflow-y: auto;
+  }
+}
+/* --- 10. Linkable titles (right-click / double tap -> GET_LINK) --- */
+h1[data-link-target],
+pre[data-link-target] {
+  cursor: context-menu;
+}
+
+@media (hover: none) {
+  [data-link-target] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation; /* no double-tap zoom, so double tap can open the menu */
+  }
+}
+.lux-context-menu {
+  position: fixed;
+  z-index: 10003;
+  min-width: 180px;
+  max-width: calc(100vw - 16px);
+  padding: 6px 0;
+  background: rgba(5, 5, 5, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 20px rgba(27, 51, 246, 0.35), 6px 6px 0 rgba(0, 0, 0, 0.6);
+  font-family: "JetBrains Mono", monospace;
+  animation: contextMenuIn 0.18s steps(3) forwards;
+}
+.lux-context-menu .lux-context-title {
+  padding: 4px 14px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+  color: var(--text-dim);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+.lux-context-menu .lux-context-item {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-align: left;
+  cursor: pointer;
+}
+.lux-context-menu .lux-context-item:hover, .lux-context-menu .lux-context-item:focus-visible {
+  background: var(--dedsec-blue);
+  text-shadow: 1px 1px 0 #000;
+  outline: none;
+}
+
+@keyframes contextMenuIn {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  50% {
+    opacity: 1;
+    clip-path: inset(0 0 40% 0);
+    transform: translateX(3px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+/* --- 11. Loading Screen --- */
+/* Covers the page until it's ready (vue-common.js removes it and plays the glitch-in).
+   If JS never runs, it hides itself after 12s so the page is never stuck behind it. */
+#lux-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.25) 50%) 0 0/100% 4px, var(--bg-color);
+  color: #ffffff;
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: loaderFailsafe 0.3s linear 12s forwards;
+}
+#lux-loader .lux-loader-boot {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  left: 16px;
+  right: 16px;
+  color: var(--text-dim);
+  font-size: clamp(9px, 2.8vw, 14px);
+  overflow-wrap: anywhere;
+}
+#lux-loader .lux-loader-cursor {
+  animation: loaderBlink 1s steps(1) infinite;
+}
+#lux-loader .lux-loader-art {
+  display: none;
+  margin: 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: min(16px, 3.8333333333vw, 3.6666666667vh);
+  line-height: 1.15;
+  white-space: pre;
+  overflow: hidden;
+  max-width: 100vw;
+  text-shadow: 2px 0 0 rgba(255, 0, 50, 0.7), -2px 0 0 rgba(0, 229, 255, 0.7), 0 0 12px rgba(27, 51, 246, 0.6);
+}
+#lux-loader .lux-loader-status {
+  display: none;
+  margin: 2em 0 0;
+  padding: 0 12px;
+  color: var(--text-dim);
+  font-size: clamp(9px, 2.6vw, 13px);
+  letter-spacing: 1px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#lux-loader.is-art .lux-loader-art {
+  display: block;
+  animation: loaderGlitch 0.75s steps(1) infinite;
+}
+#lux-loader.is-art .lux-loader-status {
+  display: block;
+}
+#lux-loader.is-swapping .lux-loader-art {
+  animation: loaderFlash 0.14s steps(2) 1, loaderGlitch 0.75s steps(1) 0.14s infinite;
+}
+
+@keyframes loaderBlink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes loaderFailsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes loaderFlash {
+  0% {
+    filter: invert(1) brightness(2);
+    transform: scale(1.04) translateX(-6px);
+  }
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+@keyframes loaderGlitch {
+  0%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+  12% {
+    clip-path: inset(18% 0 55% 0);
+    transform: translateX(-8px);
+  }
+  18% {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+  46% {
+    clip-path: inset(62% 0 8% 0);
+    transform: translateX(6px);
+    color: var(--dedsec-blue);
+  }
+  52% {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    color: #ffffff;
+  }
+  80% {
+    clip-path: inset(35% 0 40% 0);
+    transform: translate(4px, -2px) skewX(-8deg);
+  }
+  84% {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
 body {
+  --home-top: 10vh;
+  --home-left: 15vw;
+  --home-bottom: 60px;
   background-color: #000000;
   color: #ffffff;
   font-family: "JetBrains Mono", monospace;
   font-weight: 300;
   font-size: 24px;
   height: 100vh;
+  height: var(--vh-full);
   width: 100vw;
   overflow: hidden;
-  padding-top: 10vh;
-  padding-left: 15vw;
+  padding-top: var(--home-top);
+  padding-left: var(--home-left);
   box-sizing: border-box;
+  /* Tablets */
+}
+@media (max-width: 992px) {
+  body {
+    --home-left: 8vw;
+    font-size: 20px;
+  }
+}
+body {
+  /* Phones: font follows the width so the dir listing fits on one line as long as possible */
+}
+@media (max-width: 600px) {
+  body {
+    --home-top: max(6vh, calc(12px + env(safe-area-inset-top, 0px)));
+    --home-left: 5vw;
+    font-size: clamp(9px, 3.1vw, 18px);
+  }
+}
+body {
+  /* Short landscape screens */
+}
+@media (max-height: 420px) {
+  body {
+    --home-top: 12px;
+    --home-bottom: 40px;
+    font-size: clamp(9px, 4.5vh, 20px);
+  }
 }
 
 #app {
-  height: calc(90vh - 60px);
+  height: calc(100vh - var(--home-top) - var(--home-bottom));
+  height: calc(var(--vh-full) - var(--home-top) - var(--home-bottom));
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 20px;
+}
+@media (max-width: 600px) {
+  #app {
+    padding-left: 0;
+    padding-right: 5vw;
+  }
 }
 #app::-webkit-scrollbar {
   width: 6px;
@@ -216,10 +648,30 @@ body {
   background: #888888;
 }
 
+#home-footer {
+  position: fixed;
+  bottom: calc(15px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  width: 100vw;
+  padding: 0 12px;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+@media (max-width: 600px), (max-height: 420px) {
+  #home-footer {
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  #home-footer .data-dim {
+    font-size: 0.6rem;
+  }
+}
+
 .cmd-container {
   position: relative;
   max-width: 1000px;
   line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
 .cmd-title {
@@ -229,6 +681,7 @@ body {
 
 .cmd-path {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   white-space: pre-wrap;
   margin-bottom: 1.5rem;
@@ -257,6 +710,15 @@ body {
   margin-left: 10px;
   z-index: 1;
   display: inline-block;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .lux-dir-link {
+    padding: 2px 6px;
+    margin-left: 4px;
+  }
+}
+.lux-dir-link {
   background: transparent;
   border: none;
   transition: color 0.1s ease;
@@ -275,3 +737,5 @@ body {
 .lux-dir-link:hover::before {
   width: 100%;
 }
+
+/*# sourceMappingURL=home.css.map */

@@ -3,142 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#050505">
     <title>Nadav Moscovici - ABOUT ME</title>
     <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@300;400&family=JetBrains+Mono:wght@100;300;400&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/aboutme.css">
-    <link rel="stylesheet" href="../static/css/global.css">
 </head>
-<body class="lux-glitch-in">
+<body>
+    <!-- Loading screen: stays up until the page is ready, then the glitch-in plays (see vue-common.js) -->
+    <div id="lux-loader" aria-hidden="true">
+        <div class="lux-loader-boot">C:\SYS_ADMIN\Nadav_Moscovici&gt; <span class="lux-loader-cursor">_</span></div>
+        <pre class="lux-loader-art"></pre>
+        <p class="lux-loader-status"></p>
+    </div>
     <!-- Subtle CRT Scanline overlay -->
     <div class="scanlines"></div>
 
-    <div id="go-back-btn">
-        <button class="lux-btn" id="return-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-caret-left" viewBox="0 0 16 16" style="margin-bottom: 2px;">
-                <path d="M10 12.796V3.204L4.519 8 10 12.796zm-.659.753-5.48-4.796a1 1 0 0 1 0-1.506l5.48-4.796A1 1 0 0 1 11 3.204v9.592a1 1 0 0 1-1.659.753z"/>
-            </svg>
-            RETURN
-        </button>
-    </div>
+    <!--
+        Everything inside #app is a Vue template (in-DOM).
+        Section ids double as share links: aboutme.html#contact, #education, #university, ...
+        Anything with data-link-target gets the custom menu (right-click / double tap) with GET_LINK.
+    -->
+    <div id="app" v-cloak>
+        <return-button></return-button>
 
-    <div class="container py-5 lux-container">
-        <!-- Header Section -->
-        <div class="row mb-5 justify-content-center">
-            <div class="col-12 text-center mt-5">
-                <pre class="ascii-art lux-glow">
- _____                    _ _             _    _ _                 __ _____  _____ 
+        <div class="container py-5 lux-container">
+            <!-- Header Section -->
+            <section id="whoami" class="row mb-5 justify-content-center lux-section">
+                <div class="col-12 text-center mt-5">
+                    <div class="ascii-wrap">
+                        <pre class="ascii-art lux-glow" aria-label="CrawlingWharf90" data-link-target="whoami" data-link-label="WHOAMI" v-pre>
+ _____                    _ _             _    _ _                 __ _____  _____
 /  __ \                  | (_)           | |  | | |               / _|  _  ||  _  |
 | /  \/_ __ __ ___      _| |_ _ __   __ _| |  | | |__   __ _ _ __| |_| |_| || |/' |
 | |   | '__/ _` \ \ /\ / / | | '_ \ / _` | |/\| | '_ \ / _` | '__|  _\____ ||  /| |
 | \__/\ | | (_| |\ V  V /| | | | | | (_| \  /\  / | | | (_| | |  | | .___/ /\ |_/ /
- \____/_|  \__,_| \_/\_/ |_|_|_| |_|\__, |\/  \/|_| |_|\__,_|_|  |_| \____/  \___/ 
-                                     __/ |                                         
-                                    |___/                                          
-                </pre>
-                <div class="mt-4 user-status">
-                    <p class="mb-1">SYS_ADMIN: Nadav Moscovici</p>
-                    <p class="text-muted">STATUS: Computer System Engineer | Passionate about design, art, and philosophy</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Education Section -->
-        <div class="row mb-5">
-            <div class="col-12">
-                <h1 class="display-title">EDUCATION.log</h1>
-                <div class="terminal-tabs d-flex flex-wrap gap-4 mt-3 border-bottom-lux pb-2">
-                    <button class="lux-tab active" onclick="openEdu(event, 'Ferraris')">01 // High-School</button>
-                    <button class="lux-tab" onclick="openEdu(event, 'Polimi')">02 // University</button>
-                </div>
-                
-                <div class="glass-panel mt-4 p-4">
-                    <div id="Ferraris" class="tabcontent active-tab">
-                        <h4 class="data-header mb-3">Liceo Scientifico Galileo Ferraris - Varese, Italy</h4>
-                        <p class="data-stream" data-text="During my time at the Scientific High School Galileo Ferraris (2017–2022), where I pursued the applied sciences curriculum, I built a solid foundation in mathematical analysis, chemistry, and computer science. It was here that my passion for computer science and programming took shape. I gained proficiency in creating flowcharts, and programming in C and Java, alongside learning the basics of SQL databases. Outside of formal education, I further enhanced my skills by exploring C#, HTML, CSS, and JavaScript, with a particular focus on game development.">
-                            During my time at the Scientific High School Galileo Ferraris (2017–2022)...
-                        </p> 
+ \____/_|  \__,_| \_/\_/ |_|_|_| |_|\__, |\/  \/|_| |_|\__,_|_|  |_| \____/  \___/
+                                     __/ |
+                                    |___/
+</pre>
                     </div>
-                    
-                    <div id="Polimi" class="tabcontent" style="display: none;">
-                        <h4 class="data-header mb-3">Polytechnic University of Milan - Milan, Italy</h4>
-                        <p class="data-stream" data-text="I’m studying Computer and Software Systems Engineering at the Polytechnic University of Milan. I’ve developed expertise in advanced math, calculus, geometry, physics, and electronics, while refining my programming skills in C, Java, and learning RISC-V Assembly. I’ve also gained knowledge in Boolean logic, stochastic processes, algorithms, and core computer science principles. Additionally, I’ve built valuable soft skills in teamwork, leadership, critical thinking, emotional intelligence, and time management through various collaborative projects.">
-                            I’m studying Computer and Software Systems Engineering at the Polytechnic...
-                        </p>
+                    <div class="mt-4 user-status">
+                        <p class="mb-1">SYS_ADMIN: Nadav Moscovici</p>
+                        <p class="text-muted">STATUS: Computer System Engineer | Passionate about design, art, and philosophy</p>
                     </div>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <!-- Free Time Section -->
-        <div class="row mb-5">
-            <div class="col-12">
-                <h1 class="display-title">FREE_TIME.log</h1>
-                <div class="glass-panel mt-4 p-4">
-                    <p class="data-stream mb-3">In my free time, I enjoy working on personal projects, especially those involving coding and problem-solving. Whether it’s experimenting with new programming concepts, building small applications, or refining my skills, I find satisfaction in bringing ideas to life through technology. I also take part in competitions that challenge me to think critically and improve my abilities, whether they are coding contests or other skill-based challenges.</p>
-                    <p class="data-stream mb-3">Beyond my technical interests, I enjoy engaging in social events where I can meet new people, exchange ideas, and gain fresh perspectives. Another passion of mine is poetry—I appreciate how words can convey deep emotions and create vivid imagery.</p>
-                    <p class="data-stream mb-3">Cooking is another activity I deeply enjoy. Experimenting with flavors, trying out new recipes, and crafting meals is both a creative and rewarding process. Just like coding, it requires precision, intuition, and a bit of experimentation to get things just right.</p>
-                    <p class="data-stream">Overall, my free time is a blend of creativity, learning, and connection. Whether through coding, competitions, poetry, cooking, or entertainment, I enjoy engaging in activities that challenge me, inspire me, and bring a sense of fulfillment.</p>
+            <!-- Education Section -->
+            <section id="education" class="row mb-5 lux-section">
+                <div class="col-12">
+                    <div class="section-head">
+                        <h1 class="display-title" :data-link-target="educationLinkTarget" :data-link-label="educationLinkLabel">EDUCATION.log</h1>
+                    </div>
+                    <div class="terminal-tabs d-flex flex-wrap mt-3 border-bottom-lux pb-2" role="tablist">
+                        <button v-for="tab in tabs" :key="tab.id" :id="'tab-' + tab.id"
+                                class="lux-tab" :class="{ active: activeTab === tab.id }"
+                                role="tab" :aria-selected="activeTab === tab.id"
+                                :data-link-target="tab.id" :data-link-label="'EDUCATION // ' + tab.share"
+                                @click="openTab(tab.id, true)">{{ tab.label }}</button>
+                    </div>
+
+                    <div class="glass-panel mt-4 p-3 p-md-4">
+                        <!-- the ids of these panels are the share links for each tab -->
+                        <div id="high-school" class="tabcontent" :class="{ 'active-tab': activeTab === 'high-school' }" v-show="activeTab === 'high-school'" role="tabpanel">
+                            <h4 class="data-header mb-3">Liceo Scientifico Galileo Ferraris - Varese, Italy</h4>
+                            <p class="data-stream" ref="high-school" data-text="During my time at the Scientific High School Galileo Ferraris (2017–2022), where I pursued the applied sciences curriculum, I built a solid foundation in mathematical analysis, chemistry, and computer science. It was here that my passion for computer science and programming took shape. I gained proficiency in creating flowcharts, and programming in C and Java, alongside learning the basics of SQL databases. Outside of formal education, I further enhanced my skills by exploring C#, HTML, CSS, and JavaScript, with a particular focus on game development."></p>
+                        </div>
+
+                        <div id="university" class="tabcontent" :class="{ 'active-tab': activeTab === 'university' }" v-show="activeTab === 'university'" role="tabpanel">
+                            <h4 class="data-header mb-3">Polytechnic University of Milan - Milan, Italy</h4>
+                            <p class="data-stream" ref="university" data-text="I’m studying Computer and Software Systems Engineering at the Polytechnic University of Milan. I’ve developed expertise in advanced math, calculus, geometry, physics, and electronics, while refining my programming skills in C, Java, and learning RISC-V Assembly. I’ve also gained knowledge in Boolean logic, stochastic processes, algorithms, and core computer science principles. Additionally, I’ve built valuable soft skills in teamwork, leadership, critical thinking, emotional intelligence, and time management through various collaborative projects."></p>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <!-- Lyrics Curator Section -->
-        <div class="row mb-5">
-          <div class="col-lg-8">
-              <h1 class="display-title">LYRICS_CURATOR.exe</h1>
-          </div>
-          <!-- Invisible spacer to force the layout to wrap on desktop -->
-          <div class="col-lg-4 d-none d-lg-block"></div>
-          
-          <!-- Text Box (Left) -->
-          <div class="col-lg-8 mt-3">
-              <div class="glass-panel p-4 h-100">
-                  <h4 class="data-header text-muted mb-3">STATUS: ACTIVE</h4>
-                  <p class="data-stream">In addition to my various interests, I am also a lyrics curator on Musixmatch and Genius. This role allows me to combine my passion for music with my attention to detail by transcribing, verifying, and refining song lyrics. I enjoy analyzing lyrics, exploring their meanings, and ensuring they are accurately presented for listeners worldwide.</p>
-                  
-                  <div class="d-flex flex-wrap gap-4 mt-5">
-                      <button class="lux-btn" onclick="followLink('https://www.musixmatch.com/profile/3vUCANiiQQH4qB0O4Y0BDLNFbRZrsSbINIC7GZ8so_aKa1iQiuPssSY-puCVbKREBIqDG2O1aozSIX0kVSZrwkOxbv_xRfl1J37Z4QTuPbE1qNrksI1sn_-IWs0NZCg4h6HRsYD0u_LumCXcQ2V6KXLtFmdMbQvyfLpP_v1WabU')">EXECUTE: Musixmatch</button>
-                      <button class="lux-btn" onclick="followLink('https://genius.com/Nadav_Moscovici')">EXECUTE: Genius</button>
-                  </div>
-              </div>
-          </div>
-          <!-- Image Box (Right) -->
-          <div class="col-lg-4 mt-4 mt-lg-3 d-flex align-items-center">
-              <img src="../imgs-and-icons/imgs/Nadu_MMGC.jpg" class="img-fluid lux-img w-100" alt="Lyrics Curator">
-          </div>
-      </div>
-
-        <!-- Contact Section -->
-        <div class="row mb-5 mt-5 pt-5 text-center">
-            <div class="col-12">
-                <h1 class="display-title" style="font-size: 4rem;">INITIATE_CONTACT</h1>
-                <p class="data-stream mt-3 mx-auto" style="max-width: 600px;">If you have any questions, feedback, or just want to chat, feel free to reach out. I’m always open to new connections and conversations.</p>
-                
-                <div class="d-flex justify-content-center flex-wrap gap-4 mt-5">
-                    <button class="lux-btn" id="mail-btn">EMAIL</button>
-                    <button class="lux-btn" onclick="followLink('https://github.com/CrawlingWharf90')">GITHUB</button>
-                    <button class="lux-btn" onclick="followLink('https://www.linkedin.com/in/nadav-moscovici-465185214/')">LINKEDIN</button>
-                    <button class="lux-btn" onclick="followLink('https://www.instagram.com/unclenadu/')">INSTAGRAM</button>
-                    <button class="lux-btn" onclick="followLink('https://www.youtube.com/@nadavmoscovici')">YOUTUBE</button>
+            <!-- Free Time Section -->
+            <section id="free-time" class="row mb-5 lux-section">
+                <div class="col-12">
+                    <div class="section-head">
+                        <h1 class="display-title" data-link-target="free-time" data-link-label="FREE_TIME">FREE_TIME.log</h1>
+                    </div>
+                    <div class="glass-panel mt-4 p-3 p-md-4">
+                        <p class="data-stream mb-3">In my free time, I enjoy working on personal projects, especially those involving coding and problem-solving. Whether it’s experimenting with new programming concepts, building small applications, or refining my skills, I find satisfaction in bringing ideas to life through technology. I also take part in competitions that challenge me to think critically and improve my abilities, whether they are coding contests or other skill-based challenges.</p>
+                        <p class="data-stream mb-3">Beyond my technical interests, I enjoy engaging in social events where I can meet new people, exchange ideas, and gain fresh perspectives. Another passion of mine is poetry—I appreciate how words can convey deep emotions and create vivid imagery.</p>
+                        <p class="data-stream mb-3">Cooking is another activity I deeply enjoy. Experimenting with flavors, trying out new recipes, and crafting meals is both a creative and rewarding process. Just like coding, it requires precision, intuition, and a bit of experimentation to get things just right.</p>
+                        <p class="data-stream mb-0">Overall, my free time is a blend of creativity, learning, and connection. Whether through coding, competitions, poetry, cooking, or entertainment, I enjoy engaging in activities that challenge me, inspire me, and bring a sense of fulfillment.</p>
+                    </div>
                 </div>
-            </div>
+            </section>
+
+            <!-- Lyrics Curator Section -->
+            <section id="lyrics-curator" class="row mb-5 lux-section">
+                <div class="col-lg-8">
+                    <div class="section-head">
+                        <h1 class="display-title" data-link-target="lyrics-curator" data-link-label="LYRICS_CURATOR">LYRICS_CURATOR.exe</h1>
+                    </div>
+                </div>
+                <!-- Invisible spacer to force the layout to wrap on desktop -->
+                <div class="col-lg-4 d-none d-lg-block"></div>
+
+                <!-- Text Box (Left) -->
+                <div class="col-lg-8 mt-3">
+                    <div class="glass-panel p-3 p-md-4 h-100">
+                        <h4 class="data-header text-muted mb-3">STATUS: ACTIVE</h4>
+                        <p class="data-stream">In addition to my various interests, I am also a lyrics curator on Musixmatch and Genius. This role allows me to combine my passion for music with my attention to detail by transcribing, verifying, and refining song lyrics. I enjoy analyzing lyrics, exploring their meanings, and ensuring they are accurately presented for listeners worldwide.</p>
+
+                        <div class="d-flex flex-wrap gap-3 gap-md-4 mt-4 mt-md-5">
+                            <a class="lux-btn external-link" target="_blank" rel="noopener" href="https://www.musixmatch.com/profile/3vUCANiiQQH4qB0O4Y0BDLNFbRZrsSbINIC7GZ8so_aKa1iQiuPssSY-puCVbKREBIqDG2O1aozSIX0kVSZrwkOxbv_xRfl1J37Z4QTuPbE1qNrksI1sn_-IWs0NZCg4h6HRsYD0u_LumCXcQ2V6KXLtFmdMbQvyfLpP_v1WabU">EXECUTE: Musixmatch</a>
+                            <a class="lux-btn external-link" target="_blank" rel="noopener" href="https://genius.com/Nadav_Moscovici">EXECUTE: Genius</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image Box (Right) -->
+                <div class="col-lg-4 mt-4 mt-lg-3 d-flex align-items-center">
+                    <img src="../imgs-and-icons/imgs/Nadu_MMGC.jpg" class="img-fluid lux-img w-100" alt="Lyrics Curator" ref="curatorImg">
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="row mb-5 mt-5 pt-md-5 text-center lux-section">
+                <div class="col-12">
+                    <div class="section-head justify-content-center">
+                        <h1 class="display-title display-title-xl" data-link-target="contact" data-link-label="CONTACT">INITIATE_CONTACT</h1>
+                    </div>
+                    <p class="data-stream mt-3 mx-auto" style="max-width: 600px;">If you have any questions, feedback, or just want to chat, feel free to reach out. I’m always open to new connections and conversations.</p>
+
+                    <div class="d-flex justify-content-center flex-wrap gap-3 gap-md-4 mt-4 mt-md-5">
+                        <button class="lux-btn" id="mail-btn" type="button" @click="mailOpen = true">EMAIL</button>
+                        <a class="lux-btn external-link" target="_blank" rel="noopener" href="https://github.com/CrawlingWharf90">GITHUB</a>
+                        <a class="lux-btn external-link" target="_blank" rel="noopener" href="https://www.linkedin.com/in/nadav-moscovici-465185214/">LINKEDIN</a>
+                        <a class="lux-btn external-link" target="_blank" rel="noopener" href="https://www.instagram.com/unclenadu/">INSTAGRAM</a>
+                        <a class="lux-btn external-link" target="_blank" rel="noopener" href="https://www.youtube.com/@nadavmoscovici">YOUTUBE</a>
+                    </div>
+                </div>
+            </section>
+
+            <site-footer class="row mt-5 pt-5 pb-3 text-center"></site-footer>
         </div>
 
-        <footer class="row mt-5 pt-5 pb-3 text-center">
-            <div class="col-12 text-muted">
-                <p class="data-stream" style="font-size: 0.8rem;">SYSTEM_HALTED. © <span class="dynamic-year"></span> Nadav Moscovici. ALL RIGHTS RESERVED.</p>
-            </div>
-        </footer>
+        <mail-modal v-if="mailOpen" @closed="mailOpen = false"></mail-modal>
     </div>
 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script type="module" src="../static/js/aboutme.js"></script>
-    <script>
-      function followLink(url) {
-        console.log("opening " + url);
-        window.open(url);
-      }
-    </script>
 </body>
 </html>

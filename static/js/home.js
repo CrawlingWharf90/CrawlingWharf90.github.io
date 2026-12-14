@@ -1,8 +1,11 @@
 import TypeWords from 'https://cdn.jsdelivr.net/npm/crawling-typer@1.1.1/typer.js';
+import { glitchNavigate, pageReady, useCommon } from './vue-common.js';
+
+//? Loading screen -> glitch-in once fonts are ready; the terminal starts typing after that
+const revealed = pageReady();
 
 const delayStartDir = 750;
 const delayOutput = delayStartDir + 925;
-const date = new Date(); 
 
 document.addEventListener("DOMContentLoaded", () => {
     const yearSpan = document.querySelector(".dynamic-year");
@@ -29,7 +32,7 @@ const CliDisplay = {
         };
     },
     mounted() {
-        this.initTypingEffect();
+        revealed.then(() => this.initTypingEffect());
     },
     methods: {
         initTypingEffect() {
@@ -92,18 +95,7 @@ const CliDisplay = {
                     setTimeout(() => {
                         //? 1. Intercept internal links for the Glitch Transition
                         document.querySelectorAll('.internal-link').forEach(link => {
-                            link.addEventListener('click', (e) => {
-                                e.preventDefault();
-                                //! Remove the entry glitch class so they don't fight
-                                document.body.classList.remove('lux-glitch-in');
-                                //! Trigger the exit glitch
-                                document.body.classList.add('lux-glitch-out');
-                                
-                                //! Wait 700ms for animation to complete before jumping
-                                setTimeout(() => {
-                                    window.location.href = link.href;
-                                }, 700);
-                            });
+                            link.addEventListener('click', (e) => glitchNavigate(link.href, e));
                         });
                     }, 50);
                 }
@@ -112,7 +104,7 @@ const CliDisplay = {
     }
 };
 
-const app = Vue.createApp({});
+const app = useCommon(Vue.createApp({}));
 app.component('cli-display', CliDisplay);
 app.mount('#app');
 

@@ -30,10 +30,15 @@ body {
 .display-title {
   font-family: "Karantina", system-ui;
   font-weight: 300;
-  font-size: 3.5rem;
+  font-size: clamp(2rem, 11vw, 3.5rem);
+  line-height: 1.05;
   letter-spacing: 2px;
   margin-bottom: 0;
   text-transform: uppercase;
+}
+
+.display-title-xl {
+  font-size: clamp(2.2rem, 13vw, 4rem);
 }
 
 .data-stream {
@@ -41,7 +46,31 @@ body {
   font-weight: 100;
   line-height: 1.7;
   color: #cccccc;
+  overflow-wrap: anywhere;
+
+  @media (max-width: 576px) {
+    font-size: 0.9rem;
+  }
 }
+
+.data-header {
+  overflow-wrap: anywhere;
+}
+
+.user-status {
+  overflow-wrap: anywhere;
+  padding: 0 4px;
+}
+
+/* Phones: tighter side padding so text gets the room */
+.lux-container {
+  @media (max-width: 576px) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+
 
 .data-header {
   font-weight: 400;
@@ -56,16 +85,25 @@ body {
   text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
 }
 
+/* The ASCII banner scales with the screen instead of scrolling sideways
+   (84 columns, ~0.6em per monospace character) */
+.ascii-wrap {
+  max-width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
 .ascii-art {
-  font-size: 10px;
+  display: inline-block;
+  text-align: left;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(1px, calc((100vw - 48px) / 52), 14px); /* fallback */
+  font-size: clamp(1px, calc(100cqw / 51), 14px); /* sized on the real column width */
   line-height: 1.2;
-  overflow-x: auto;
+  overflow: hidden;
   white-space: pre;
   color: var(--text-dim);
-
-  @media (min-width: 768px) {
-    font-size: 14px;
-  }
+  margin: 0;
 }
 
 .glass-panel {
@@ -86,8 +124,15 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.terminal-tabs {
+  gap: 12px 24px;
+}
+
 .lux-tab {
   background: transparent;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   border: none;
   color: var(--text-dim);
   font-family: inherit;
@@ -136,18 +181,10 @@ body {
   z-index: 9998;
   top: 0;
   left: 0;
-}
 
-#mail-modal-background {
-  width: 100vw;
-  height: 100vh;
-  position: fixed;
-  background-color: var(--bg-color);
-  opacity: 0;
-  transition: all ease-in 0.8s;
-  z-index: 9998;
-  top: 0;
-  left: 0;
+  &.is-visible {
+    opacity: 0.9;
+  }
 }
 
 #mail-modal {
@@ -178,8 +215,18 @@ body {
 
   overflow-y: hidden;
 
+  &.is-visible {
+    transform: translate(-50%, -50%);
+  }
+
+  /* touch screens show a CONTINUE button under the address, give it room */
+  &.is-touch:not(.expanded) {
+    max-height: 240px;
+  }
+
   &.expanded {
     max-height: 85vh;
+    max-height: calc(var(--vh-full) * 0.85);
     overflow-y: auto;
   }
 
@@ -188,6 +235,49 @@ body {
     align-items: flex-end;
     width: 100%;
     white-space: nowrap;
+  }
+
+  #expanded-content {
+    opacity: 0;
+    animation: mailContentIn 0.6s ease 0.4s forwards;
+  }
+
+  .mail-continue {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 1rem;
+  }
+
+  .lux-btn-sm {
+    padding: 4px 14px;
+    font-size: 0.85rem;
+  }
+
+  /* Phones: less padding, labels above the inputs */
+  @media (max-width: 576px) {
+    padding: 48px 16px 20px;
+    width: calc(100vw - 16px);
+
+    div > span.mail-field {
+      flex-wrap: wrap;
+      white-space: normal;
+    }
+
+    h5,
+    h4 {
+      font-size: 1.6rem;
+    }
+
+    input,
+    textarea {
+      font-size: 16px; /* stops iOS from zooming in on focus */
+    }
+
+    textarea {
+      min-height: 30vh;
+    }
   }
 
   h5,
@@ -223,6 +313,10 @@ body {
     margin-bottom: 2rem;
   }
 
+  #your-email {
+    margin-top: 15px;
+  }
+
   textarea {
     color: var(--text-primary);
     background: transparent;
@@ -246,11 +340,30 @@ body {
   }
 }
 
+@keyframes mailContentIn {
+  to {
+    opacity: 1;
+  }
+}
+
 #close-mail-modal {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  line-height: 0;
+  cursor: pointer;
   color: var(--text-dim);
   transition:
     color 0.3s ease,
     transform 0.3s ease;
+
+  @media (max-width: 576px) {
+    top: 14px;
+    right: 14px;
+  }
 
   &:hover {
     color: #ffffff !important;
@@ -306,88 +419,4 @@ body {
 
   transform: scale(0.9);
   transition: transform 0.3s ease;
-}
-
-.alert-modal-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(3, 3, 3, 0.7);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 10000;
-  animation: fadeInAlert 0.3s ease forwards;
-}
-
-.alert-modal {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90vw;
-  max-width: 450px;
-  padding: 30px;
-  text-align: center;
-  background: rgba(10, 10, 10, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
-  color: #ffffff;
-  font-family: "JetBrains Mono", monospace;
-
-  z-index: 10001;
-
-  transition:
-    top 0.5s ease-in-out,
-    opacity 0.3s ease;
-  animation: popInAlert 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-
-  .alert-modal-content {
-    p {
-      font-size: 1rem;
-      font-weight: 300;
-      margin-bottom: 30px;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    button {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #ffffff;
-      padding: 10px 30px;
-      cursor: pointer;
-      font-family: inherit;
-      letter-spacing: 1px;
-      transition: all 0.3s ease;
-
-      &:hover {
-        background: #ffffff;
-        color: #030303;
-        box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
-        font-weight: bold;
-      }
-    }
-  }
-}
-
-@keyframes fadeInAlert {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes popInAlert {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -45%);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%);
-  }
 }

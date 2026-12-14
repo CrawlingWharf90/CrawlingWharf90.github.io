@@ -1,5 +1,6 @@
 [
   {
+    "id": "sputofy",
     "type": "Project", 
     "name": "Sputofy",
     "description": "Sputofy Media Player is a self-hosted music player designed for seamless streaming across all your devices. Share your favorite tracks with friends and keep your library organized with customizable playlists. The intuitive home page makes discovering what to play next effortless, offering quick access to your most-loved songs and recommendations based on your listening habits. Enjoy a smooth, personalized music experience while staying in control of your collection.",
@@ -10,6 +11,7 @@
     }
   },
   {
+    "id": "schmolax-metadata-editor",
     "type": "Project",
     "name": "Schmolax Metadata Editor",
     "description": "Schmolax Metadata Editor is a powerful tool for editing song metadata, allowing you to easily update and customize tags for MP3 and FLAC files. With built-in web scraping, it can automatically retrieve missing details like album art, artist names, and release dates. Its intuitive interface ensures quick and precise metadata management, helping you keep your music library well-organized and accurate with minimal effort.",
@@ -20,6 +22,7 @@
     }
   },
   {
+    "id": "crawling-typer",
     "type": "Project",
     "name": "Crawling Typer",
     "description": "NPM crawling-typer is a js node package made to easily implement the stylish effect of typing an array of words one character at the time.<br>Quickly customize settings such as typing speed, delete speed, pause time between one word and the next, number of times the effect should loop and effect behavior after said number (if finite) of loops has concluded. ",
@@ -30,6 +33,7 @@
     }
   },
   {
+    "id": "automaton-designer",
     "type": "Project",
     "name": "Automaton Designer",
     "description": "A tool for designing and simulating finite state automata, made with C# and using Unity as a front end tool.<br>Features include: <br>Graphical design of automata<br>Simulation of automata",
@@ -40,6 +44,7 @@
     }
   },
   {
+    "id": "politalks-ep-40",
     "type": "Contribution",
     "name": "PoliTalks Ep. 40",
     "description": "I was invited to participate in the 40th episode of PoliTalks, a podcast made by the students of Polimi for scientific dissemination. We talked about the evolution of 3D rendering and the history of gaming, and all the challenges and advancements that videogames brought through-out the years.<br>It was a great opportunity to share my insights and engage in a lively discussion with the hosts.<br>Check out the full unedited episode here -> <a href='https://youtu.be/7ipZXbDLZcc'>Uncut version</a>",
@@ -50,6 +55,7 @@
     }
   },
   {
+    "id": "hardware-task-scheduler",
     "type": "Project",
     "name": "Hardware Task Scheduler",
     "description": "An RTL implementation of a highly optimized <strong>Hardware Task Scheduler</strong> (Priority Queue) written in <strong>VHDL</strong>. Designed to interface with an external Single-Port Synchronous RAM, the module efficiently manages up to 63 concurrent tasks with dynamic priority sorting and extraction.<br><br>To ensure zero-defect logic and mitigate edge-case race conditions (such as Delta Cycles), the project features a robust hybrid verification framework. A custom <strong>Python Golden Model</strong> generates thousands of randomized test vectors, which are dynamically validated by a VHDL Testbench using the <code>std.textio</code> library.",
@@ -60,6 +66,7 @@
     }
   },
   {
+    "id": "galaxy-trucker",
     "type": "Project",
     "name": "Galaxy Trucker",
     "description": "A faithful digital adaptation of the popular board game Galaxy Trucker, developed in Java.<br>The project features a comprehensive implementation of the game's mechanics, including ship construction, resource management, and space exploration. Players can build their own spaceships, navigate through hazardous space routes, and compete against others in a dynamic and engaging environment. The game offers a 4 player multiplayer mode, allowing for a rich gaming experience that captures the essence of the original board game.",
@@ -70,6 +77,7 @@
     }
   },
   {
+    "id": "movhex",
     "type": "Project",
     "name": "Movhex",
     "description": "A high-performance algorithmic engine for optimal route calculation across a dynamic <strong>hexagonal grid</strong>. Developed for a simulated logistics network, the system models geographic maps as complex graphs to evaluate the most cost-effective travel paths.<br><br>The project showcases advanced <strong>Graph Theory</strong> applications, supporting dynamic topology updates such as modifying transit weights and toggling custom air routes between non-adjacent nodes. It efficiently processes shortest-path queries using custom Data Structures and Algorithms.",
@@ -80,6 +88,7 @@
     }
   },
   {
+    "id": "project-management-and-reporting",
     "type": "Project",
     "name": "Project Management and Reporting",
     "description": "A full-stack web application designed for custom hardware configuration. The platform allows authenticated users to build, manage, and clone personalized PC setups by selecting specific components (CPU, GPU, RAM SKUs) while dynamically calculating the total price.<br><br>The project was developed using a dual-architecture approach to showcase progressive web enhancement: a traditional Server-Side Rendered (SSR) version using pure HTML/Java, and a modern <strong>Single Page Application (SPA)</strong>. The SPA leverages vanilla JavaScript and <strong>AJAX</strong> to perform asynchronous server requests, ensuring seamless and partial UI updates without full page reloads.",
@@ -90,6 +99,7 @@
     }
   },
   {
+    "id": "emoprosopon",
     "type": "Project",
     "name": "EmoProsopon",
     "description": "State-of-the-art facial recognition system leveraging deep learning techniques to analyze and interpret human emotions.<br><br>The project utilizes convolutional neural networks (CNNs) trained on extensive datasets to accurately classify a wide range of emotional expressions, including happiness, sadness, anger, surprise, and more. With real-time processing capabilities, the system can be applied in various domains such as mental health monitoring, customer experience analysis, and human-computer interaction to provide valuable insights into emotional states.",
@@ -100,6 +110,7 @@
     }
   },
   {
+    "id": "margot-color-converter",
     "type": "Project",
     "name": "Margot Color Converter",
     "description": "A lightweight, dark-themed Python utility built to reverse-engineer color blending for garment printing.<br>Margot Color Converter mathematically pre-shifts the pixels in your transparent .png designs to compensate for the specific hex code of the target garment, ensuring the final physical print matches your intended artwork.",
